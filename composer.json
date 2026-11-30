@@ -1,0 +1,27 @@
+{
+    "name": "icafe/poweron-admission",
+    "description": "网吧实名开机准入：会员模型（__get/__isset 配套）与 fail-closed 准入检查",
+    "type": "library",
+    "require": {
+        "php": ">=8.2",
+        "ext-json": "*"
+    },
+    "suggest": {
+        "ext-apcu": "公安裁决在 fpm 多进程间共享缓存，显著降低高峰外部调用",
+        "ext-curl": "默认公安 HTTP 传输依赖 cURL"
+    },
+    "autoload": {
+        "psr-4": {
+            "Icafe\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Icafe\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "php tests/run.php",
+        "bench": "php -d opcache.enable_cli=1 demo/benchmark.php"
+    }
+}
